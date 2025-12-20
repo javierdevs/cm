@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             const targetElement = document.querySelector(targetId);
-            
+
             if (targetElement) {
                 targetElement.scrollIntoView({
                     behavior: 'smooth'
@@ -29,26 +29,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Scroll Reveal Animation
+    // Scroll Reveal Animation (Intersection Observer)
     const revealElements = document.querySelectorAll('.scroll-reveal');
 
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const revealPoint = 150;
-
-        revealElements.forEach(element => {
-            const revealTop = element.getBoundingClientRect().top;
-
-            if (revealTop < windowHeight - revealPoint) {
-                element.classList.add('active');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Only animate once
             }
         });
-    };
+    }, {
+        root: null,
+        threshold: 0.15, // Trigger when 15% visible
+        rootMargin: "0px"
+    });
 
-    window.addEventListener('scroll', revealOnScroll);
-    
-    // Trigger once on load to show elements already in view
-    revealOnScroll();
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
 
     // Navbar Background on Scroll
     const navbar = document.querySelector('.navbar');
