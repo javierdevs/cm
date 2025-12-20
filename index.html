@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <!-- Placeholder for FontAwesome -->
 </head>
@@ -18,15 +18,16 @@
 <body>
 
     <nav class="navbar">
-        <div class="logo">Javier Leon</div>
-        <ul class="nav-links">
+        <div class="logo">Javier Leon | Community Manager</div>
+        <ul class="nav-links" id="nav-menu">
             <li><a href="#hero">Inicio</a></li>
             <li><a href="#about">Sobre mí</a></li>
             <li><a href="#services">Servicios</a></li>
             <li><a href="#promo" class="highlight">Oferta Especial</a></li>
             <li><a href="#contact" class="btn-primary">Contactar</a></li>
         </ul>
-        <div class="menu-toggle" id="mobile-menu">
+        <div class="menu-toggle" id="mobile-menu" aria-label="Abrir menú" aria-expanded="false"
+            aria-controls="nav-menu">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
@@ -35,10 +36,13 @@
 
     <header id="hero" class="hero-section">
         <div class="hero-content fade-in">
-            <h1>Hago que tu marca <span class="highlight">hable</span> y conecte.</h1>
-            <p>Community Management estratégico para negocios que quieren crecer de verdad, no solo acumular likes.</p>
+            <h1 class="hero-name">Javier Leon</h1>
+            <h2 class="hero-role">Community Manager</h2>
+            <p class="hero-tagline">Hago que tu marca <span class="highlight">conecte</span> con las personas correctas.
+            </p>
+            <p class="hero-desc">Resultados reales, no solo likes.</p>
             <div class="hero-buttons">
-                <a href="#contact" class="btn-primary glow-effect">¡Quiero mi descuento!</a>
+                <a href="#promo" class="btn-primary glow-effect">¡Quiero mi descuento!</a>
                 <a href="#about" class="btn-secondary">Conóceme</a>
             </div>
         </div>
@@ -48,117 +52,171 @@
         </div>
     </header>
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">Impulsando marcas con pasión</h2>
-            <div class="about-grid">
-                <div class="about-text scroll-reveal">
-                    <p>Hola, soy <strong>Javier Leon</strong>. Aunque estoy comenzando mi camino profesional como
-                        Community Manager, mi pasión por las redes sociales y mi dedicación son mis mayores fortalezas.
-                    </p>
-                    <p>No te ofrezco fórmulas mágicas de "gurú", sino trabajo duro, creatividad fresca y un compromiso
-                        total para crecer junto a tu marca. Estoy aquí para aprender de tu negocio y darte los
-                        resultados que buscas.</p>
-                </div>
-                <div class="about-stats scroll-reveal">
-                    <div class="stat-card">
-                        <h3>100%</h3>
-                        <p>Compromiso</p>
+    <main>
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">Comencemos juntos tu camino hacia una presencia sólida en redes sociales.</h2>
+                <div class="about-grid">
+                    <div class="about-text scroll-reveal">
+                        <p>Hola, soy <strong>Javier León</strong>.</p>
+                        <p>Aunque estoy comenzando mi camino profesional como Community Manager, mi pasión por las redes
+                            sociales, mi dedicación y mi curiosidad constante por aprender son mis mayores fortalezas.
+                        </p>
+                        <p>No te ofrezco fórmulas mágicas de “gurú”, sino trabajo real, creatividad fresca y un
+                            compromiso
+                            total para crecer junto a tu marca.</p>
+                        <p>Mi meta es entender tu negocio, conectar con tu audiencia y ayudarte a construir una
+                            comunidad
+                            digital sólida que genere resultados.</p>
+                        <p>💬 Estoy buscando mis primeros clientes y me encantaría que tu proyecto sea parte de este
+                            comienzo.</p>
+                        <p>☕ Conversemos sin compromiso — incluso puedo ofrecerte una asesoría inicial gratuita para
+                            descubrir cómo puedo ayudarte a crecer.</p>
                     </div>
-                    <div class="stat-card">
-                        <h3>24/7</h3>
-                        <p>Creatividad</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>∞</h3>
-                        <p>Ganas de crecer</p>
+                    <div class="about-stats scroll-reveal">
+                        <div class="stat-card">
+                            <h3>100%</h3>
+                            <p>Compromiso con tu proyecto</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>+</h3>
+                            <p>Creatividad aplicada a contenido</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>∞</h3>
+                            <p>Ganas de crecer contigo</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="services" class="section bg-glass">
-        <div class="container">
-            <h2 class="section-title">¿Cómo puedo ayudarte?</h2>
-            <div class="services-grid">
-                <div class="service-card scroll-reveal">
-                    <div class="icon-box">🚀</div>
-                    <h3>Estrategia de Contenidos</h3>
-                    <p>Planificación mensual adaptada a tus objetivos comerciales y a tu audiencia ideal.</p>
-                </div>
-                <div class="service-card scroll-reveal">
-                    <div class="icon-box">🎨</div>
-                    <h3>Creación Visual</h3>
-                    <p>Diseño de posts, reels y stories que capturan la atención desde el primer segundo.</p>
-                </div>
-                <div class="service-card scroll-reveal">
-                    <div class="icon-box">💬</div>
-                    <h3>Gestión de Comunidad</h3>
-                    <p>Respuestas rápidas y con personalidad. Convierto seguidores en clientes fieles.</p>
-                </div>
-                <div class="service-card scroll-reveal">
-                    <div class="icon-box">📊</div>
-                    <h3>Análisis y Reportes</h3>
-                    <p>Datos claros. Te muestro qué funciona, qué no, y cómo vamos a mejorar mes a mes.</p>
+        <section id="services" class="section bg-glass">
+            <div class="container">
+                <h2 class="section-title">¿Cómo puedo ayudarte?</h2>
+                <div class="services-grid">
+                    <div class="service-card scroll-reveal">
+                        <div class="icon-box">🚀</div>
+                        <h3>Estrategia de Contenidos</h3>
+                        <p>Planificación mensual adaptada a tus objetivos comerciales y a tu audiencia ideal.</p>
+                    </div>
+                    <div class="service-card scroll-reveal">
+                        <div class="icon-box">🎨</div>
+                        <h3>Creación Visual</h3>
+                        <p>Diseño de posts, reels y stories que capturan la atención desde el primer segundo.</p>
+                    </div>
+                    <div class="service-card scroll-reveal">
+                        <div class="icon-box">💬</div>
+                        <h3>Gestión de Comunidad</h3>
+                        <p>Respuestas rápidas y con personalidad. Convierto seguidores en clientes fieles.</p>
+                    </div>
+                    <div class="service-card scroll-reveal">
+                        <div class="icon-box">📊</div>
+                        <h3>Análisis y Reportes</h3>
+                        <p>Datos claros. Te muestro qué funciona, qué no, y cómo vamos a mejorar mes a mes.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="promo" class="section">
-        <div class="container">
-            <h2 class="section-title">✨ Oferta de Lanzamiento ✨</h2>
-            <div class="promo-container scroll-reveal">
-                <div class="promo-card glow-active">
-                    <h3>¡Se buscan Casos de Éxito!</h3>
-                    <p class="promo-subtitle">Para mis primeros 5 clientes:</p>
-                    <div class="price-tag">50% OFF</div>
-                    <p>En el primer mes de gestión integral de tus redes sociales.</p>
-                    <ul class="promo-features">
-                        <li>✅ Auditoría inicial gratuita</li>
-                        <li>✅ Calendario de contenidos</li>
-                        <li>✅ Diseño y Copywriting</li>
-                        <li>✅ Reporte de resultados</li>
-                    </ul>
-                    <p class="promo-disclaimer">*Solo quedan 4 cupos disponibles</p>
-                    <a href="#contact" class="btn-primary">Aprovechar Oferta</a>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section id="promo" class="section">
+            <div class="container">
+                <h2 class="section-title">Nuestros Planes</h2>
+                <div class="promo-container scroll-reveal">
 
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <div class="contact-box glass-panel scroll-reveal">
-                <h2>¿Listo para despegar?</h2>
-                <p>Cuéntame sobre tu proyecto y veamos cómo podemos trabajar juntos.</p>
-                <form class="contact-form">
-                    <div class="input-group">
-                        <input type="text" placeholder="Tu Nombre" required>
+                    <div class="promo-card glow-active">
+                        <div class="promo-badge">🔥 Promo: 5 Primeros Clientes</div>
+                        <h3>Plan Presencia Digital</h3>
+                        <p class="promo-subtitle">Empieza a ser parte de la conversación</p>
+                        <div class="price-tag">$200 <span class="period">/mes</span></div>
+                        <p class="plan-desc">Para marcas que necesitan una presencia profesional en redes sin
+                            complicaciones.</p>
+                        <ul class="promo-features">
+                            <li>✅ Gestión de <strong>Instagram y TikTok</strong></li>
+                            <li>✅ Hasta 12 publicaciones mensuales</li>
+                            <li>✅ Diseño de contenido visual</li>
+                            <li>✅ Textos orientados a interacción</li>
+                            <li>✅ Asesoría de tendencias</li>
+                            <li>✅ Reporte mensual</li>
+                        </ul>
+                        <p class="ideal-for"><strong>Ideal para:</strong> Pequeños negocios, freelancers y nuevos
+                            emprendedores.</p>
+                        <a href="https://wa.me/584121320563?text=Hola,%20me%20interesa%20el%20*Plan%20Presencia%20Digital*%20para%20mi%20negocio."
+                            target="_blank" class="btn-primary">Aprovechar Oferta</a>
                     </div>
-                    <div class="input-group">
-                        <input type="email" placeholder="Tu Email" required>
+
+                    <div class="promo-card">
+                        <h3>Plan Crecimiento</h3>
+                        <p class="promo-subtitle">Llévate tu marca al siguiente nivel</p>
+                        <div class="price-tag">$350 <span class="period">/mes</span></div>
+                        <p class="plan-desc">Ideal para consolidar presencia y convertir seguidores en clientes.</p>
+                        <ul class="promo-features">
+                            <li>✅ Gestión de <strong>Instagram y TikTok</strong></li>
+                            <li>✅ <strong>Hasta 18 publicaciones</strong> mensuales</li>
+                            <li>✅ Gestión básica de comunidad</li>
+                            <li>✅ Diseño y Storytelling</li>
+                            <li>✅ Estrategia de conversión</li>
+                            <li>✅ Revisión quincenal de métricas</li>
+                        </ul>
+                        <p class="ideal-for"><strong>Ideal para:</strong> Negocios en expansión.</p>
+                        <a href="https://wa.me/584121320563?text=Hola,%20quiero%20llevar%20mi%20marca%20al%20siguiente%20nivel%20con%20el%20*Plan%20Crecimiento*."
+                            target="_blank" class="btn-secondary">Lo Quiero</a>
                     </div>
-                    <div class="input-group">
-                        <textarea placeholder="Cuéntame un poco sobre tu marca..." rows="4"></textarea>
+
+                    <div class="promo-card">
+                        <h3>Plan Pro</h3>
+                        <p class="promo-subtitle">Estrategia Total para tu marca</p>
+                        <div class="price-tag">$500 <span class="period">/mes</span></div>
+                        <p class="plan-desc">Gestión integral con enfoque en resultados reales.</p>
+                        <ul class="promo-features">
+                            <li>✅ <strong>3 Redes</strong> (IG, TikTok, FB)</li>
+                            <li>✅ <strong>24 publicaciones</strong> mensuales</li>
+                            <li>✅ Gestión de comunidad activa</li>
+                            <li>✅ Análisis y optimización semanal</li>
+                            <li>✅ Asesoría personalizada</li>
+                            <li>✅ Estrategia de pauta (opcional)</li>
+                        </ul>
+                        <p class="ideal-for"><strong>Ideal para:</strong> Emprendedores consolidados.</p>
+                        <a href="https://wa.me/584121320563?text=Hola,%20necesito%20información%20sobre%20la%20estrategia%20total%20del%20*Plan%20Pro*."
+                            target="_blank" class="btn-secondary">Más Información</a>
                     </div>
-                    <button type="submit" class="btn-primary glow-effect">Enviar Mensaje</button>
-                </form>
-                <div class="social-links">
-                    <a href="#">Instagram</a>
-                    <a href="#">LinkedIn</a>
-                    <a href="#">Twitter</a>
+
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-box glass-panel scroll-reveal">
+                    <h2>¿Listo para despegar?</h2>
+                    <p>Cuéntame sobre tu proyecto y veamos cómo podemos trabajar juntos.</p>
+                    <div class="contact-actions">
+                        <a href="https://wa.me/584121320563?text=Hola,%20quisiera%20más%20información%20sobre%20tus%20servicios."
+                            target="_blank" class="btn-primary glow-effect">
+                            <i class="fab fa-whatsapp"></i> Enviar Mensaje a WhatsApp
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2024 Javier Leon. Construyendo marcas juntos.</p>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/javier.cmb/" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram"><img src="assets/img/ig.svg" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@javier.cmb" target="_blank" rel="noopener noreferrer"
+                aria-label="TikTok"><img src="assets/img/tk.svg" alt="TikTok"></a>
+            <a href="https://wa.me/584121320563" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img
+                    src="assets/img/ws.svg" alt="WhatsApp"></a>
+        </div>
+        <p>&copy; 2025 Javier Leon. Construyendo marcas juntos.</p>
+        <p>Diseñado y desarrollado con ❤️ mientras aprendo HTML y CSS.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/js/script.js"></script>
 </body>
 
 </html>

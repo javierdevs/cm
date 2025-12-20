@@ -46,6 +46,19 @@ ul {
     list-style: none;
 }
 
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
 /* Utilities */
 .container {
     max-width: 1200px;
@@ -185,18 +198,48 @@ ul {
 }
 
 .hero-content h1 {
-    font-size: 4rem;
-    margin-bottom: 1.5rem;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
 }
 
-.hero-content p {
-    font-size: 1.25rem;
-    color: var(--text-secondary);
-    margin-bottom: 2.5rem;
-    max-width: 600px;
+.hero-name {
+    font-size: 5rem !important;
+    font-weight: 800;
+    background: linear-gradient(to right, #fff, #bbb);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+    margin-bottom: 0 !important;
+}
+
+.hero-role {
+    font-size: 2rem;
+    color: var(--accent-secondary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.hero-tagline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-desc {
+    font-size: 1.5rem;
+    color: #e5e5e5;
+    font-weight: 400;
+    margin-bottom: 3rem;
+    max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    letter-spacing: 0.5px;
 }
 
 .hero-buttons {
@@ -359,46 +402,49 @@ ul {
     margin-bottom: 3rem;
 }
 
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 500px;
-    margin: 0 auto 3rem;
-}
-
-.input-group input,
-.input-group textarea {
-    width: 100%;
-    padding: 1rem 1.5rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    color: white;
-    font-family: var(--font-main);
-    font-size: 1rem;
-    transition: border-color var(--transition-speed);
-}
-
-.input-group input:focus,
-.input-group textarea:focus {
-    outline: none;
-    border-color: var(--accent-secondary);
+.contact-actions {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
 }
 
 .social-links {
     display: flex;
     justify-content: center;
     gap: 2rem;
+    margin-bottom: 2rem;
 }
 
 .social-links a {
-    color: var(--text-secondary);
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    /* Slight background */
+    border: 1px solid var(--glass-border);
+    transition: all var(--transition-speed);
+}
+
+.social-links img {
+    width: 24px;
+    height: 24px;
+    /* Invert to make black SVG white */
+    filter: invert(1);
+    opacity: 0.7;
+    transition: opacity var(--transition-speed);
 }
 
 .social-links a:hover {
-    color: white;
+    background: var(--glass-bg);
+    border-color: var(--accent-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.social-links a:hover img {
+    opacity: 1;
 }
 
 footer {
@@ -408,6 +454,8 @@ footer {
     font-size: 0.9rem;
     border-top: 1px solid var(--glass-border);
 }
+
+
 
 /* Animations */
 .fade-in {
@@ -423,24 +471,53 @@ footer {
 
 /* Promo Section */
 .promo-container {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
 }
 
 .promo-card {
     background: linear-gradient(135deg, rgba(20, 20, 20, 0.9), rgba(40, 40, 40, 0.9));
-    border: 1px solid var(--accent-primary);
-    padding: 3rem;
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem;
     border-radius: 20px;
     text-align: center;
-    max-width: 600px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 0 30px rgba(109, 40, 217, 0.2);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
 }
 
 .promo-card.glow-active {
+    border-color: var(--accent-primary);
     animation: promoPulse 3s infinite alternate;
+    transform: scale(1.05);
+    z-index: 5;
+    background: linear-gradient(135deg, rgba(30, 20, 50, 0.95), rgba(50, 40, 60, 0.95));
+    /* Slightly lighter/purplish background */
+}
+
+.promo-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-primary);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0 0 10px 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 5px 15px rgba(109, 40, 217, 0.5);
+    width: 80%;
+    white-space: nowrap;
 }
 
 @keyframes promoPulse {
@@ -460,32 +537,46 @@ footer {
 }
 
 .price-tag {
-    font-size: 3.5rem;
-    font-weight: 800;
-    color: transparent;
-    background: linear-gradient(to right, #fff, var(--accent-secondary));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
     margin: 1rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.price-tag .period {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
 }
 
 .promo-features {
     text-align: left;
-    margin: 2rem auto;
-    max-width: 300px;
+    margin: 1.5rem 0;
 }
 
 .promo-features li {
     margin-bottom: 0.8rem;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    color: #e0e0e0;
 }
 
-.promo-disclaimer {
-    font-size: 0.9rem;
-    color: var(--accent-primary);
+.plan-desc {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.ideal-for {
+    margin-top: auto;
     margin-bottom: 2rem;
-    font-style: italic;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.9rem;
+    color: #ccc;
 }
 
 @keyframes fadeIn {
@@ -509,7 +600,23 @@ footer {
 /* Mobile Responsive */
 @media (max-width: 768px) {
     .hero-content h1 {
-        font-size: 2.5rem;
+        font-size: 2rem;
+    }
+
+    .hero-name {
+        font-size: 3.5rem !important;
+    }
+
+    .hero-role {
+        font-size: 1.5rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.8rem;
+    }
+
+    .hero-desc {
+        font-size: 1.2rem;
     }
 
     .nav-links {
@@ -549,4 +656,10 @@ footer {
     .contact-box {
         padding: 2rem;
     }
+
+    .promo-card.glow-active {
+        transform: none;
+        margin: 1rem 0;
+    }
+
 }
