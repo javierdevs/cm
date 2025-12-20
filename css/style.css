@@ -402,31 +402,9 @@ ul {
     margin-bottom: 3rem;
 }
 
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 500px;
-    margin: 0 auto 3rem;
-}
-
-.input-group input,
-.input-group textarea {
-    width: 100%;
-    padding: 1rem 1.5rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    color: white;
-    font-family: var(--font-main);
-    font-size: 1rem;
-    transition: border-color var(--transition-speed);
-}
-
-.input-group input:focus,
-.input-group textarea:focus {
-    outline: none;
-    border-color: var(--accent-secondary);
+.contact-actions {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
 }
 
 .social-links {
